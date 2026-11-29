@@ -21,7 +21,6 @@ EXIGE_RETORNO = {INT, BOOL}
 
 def visita_Programa(no, ctx):
     s = Simbolo(nome=no.nome, categoria=PROGRAMA, nivel=ctx.tabela.nivel)
-    ctx.tabela.instalar(s)
     no.simbolo = s
     _visita_bloco(no, ctx)
 
@@ -64,8 +63,6 @@ def visita_DeclFuncao(no, ctx):
         ctx.funcao_atual = anterior
 
 
-
-# Programa e DeclFuncao têm os mesmos campos
 
 def _visita_bloco(no, ctx):                             
     for v in no.variaveis: ctx.visitar(v)
