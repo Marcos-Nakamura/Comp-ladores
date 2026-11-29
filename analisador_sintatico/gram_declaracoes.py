@@ -14,8 +14,6 @@ from arvore_sintatica.ast_declaracoes import Programa, DeclFuncao, Parametro, De
 
 #-----------------------PROGRAMA---------------------------#
 
-# p_programa
-# Pode: o programa inteiro, com as três partes possivelmente vazias.
 
 def p_programa(p):
     """
@@ -26,12 +24,8 @@ def p_programa(p):
 
 
 
-
 #-----------------------VARIÁVEIS--------------------------#
 
-# p_declaracoes_variaveis
-# Pode: zero ou mais declarações seguidas.
-# (sempre devolver lista Python, nunca None)
 
 def p_declaracoes_variaveis(p):
     """
@@ -43,10 +37,6 @@ def p_declaracoes_variaveis(p):
     else:
         p[0] = []
 
-
-# p_declaracao_variavel
-# Pode: com ou sem inicialização.
-# Não pode: tipo void
 
 def p_declaracao_variavel(p):
     """
@@ -60,12 +50,9 @@ def p_declaracao_variavel(p):
 
 
 
-
-
 #-----------------------FUNÇÕES-------------------------#
 
-# p_declaracoes_funcoes
-# Pode: zero ou mais funções seguidas.
+
 
 def p_declaracoes_funcoes(p):
     """
@@ -78,7 +65,6 @@ def p_declaracoes_funcoes(p):
         p[0] = []
 
 
-# p_declaracao_funcao
 
 def p_declaracao_funcao(p):
     """
@@ -92,8 +78,7 @@ def p_declaracao_funcao(p):
 
 #----------------------PARAMETROS------------------------#
 
-# p_parametros_opcionais
-# Pode: nenhum parâmetro, ou uma lista
+
 
 def p_parametros_opcionais(p):
     """
@@ -106,8 +91,6 @@ def p_parametros_opcionais(p):
         p[0] = p[1]
 
 
-# p_lista_parametros
-# Pode: um ou mais parâmetros separados por vírgula.
 
 def p_lista_parametros(p):
     """
@@ -120,8 +103,6 @@ def p_lista_parametros(p):
         p[0] = [p[1]]
 
 
-# p_parametro
-# Pode: int ou bool.
 
 def p_parametro(p):
     """
@@ -133,8 +114,7 @@ def p_parametro(p):
 
 #-------------------------TIPOS--------------------------#
 
-# p_tipo
-# Pode: INT ou BOOL.
+
 
 def p_tipo(p):
     """
@@ -144,8 +124,6 @@ def p_tipo(p):
     p[0] = p[1]
 
 
-# p_tipo_retorno
-# Pode: int, bool ou void.
 
 def p_tipo_retorno(p):
     """
@@ -153,3 +131,5 @@ def p_tipo_retorno(p):
                  | VOID
     """
     p[0] = p[1]
+
+
