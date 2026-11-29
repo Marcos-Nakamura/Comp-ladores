@@ -63,6 +63,9 @@ class TabelaSimbolos:
     def __init__(self):
         self.pilha: list[dict[str, Simbolo]] = [{}]
         self.cont: list[int] = [0]
+        # contador dos rótulos de função (F1, F2...), um por programa; usado
+        # pela S17 (_novo_rotulo_funcao). Zera porque cada analisa() cria uma tabela nova.
+        self.cont_rotulos: int = 0
 
     @property
     def nivel(self) -> int:

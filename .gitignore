@@ -1,0 +1,7 @@
+# Python: cache de bytecode (qualquer pasta)
+__pycache__/
+*.pyc
+
+# PLY: arquivos gerados
+parser.out
+parsetab.py
