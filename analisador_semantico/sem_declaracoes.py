@@ -47,7 +47,7 @@ def visita_DeclFuncao(no, ctx):
                 tipo=no.tipo_retorno,
                 tipos_parametros=[p.tipo for p in no.parametros],
                 rotulo=_novo_rotulo_funcao(ctx))
-    if not ctx.tabela.instalar(s):                      # ainda no escopo de FORA → recursão
+    if not ctx.tabela.instalar(s):
         ctx.erro(no.linha, f"função '{no.nome}' já declarada neste escopo")
     no.simbolo = s
     anterior = ctx.funcao_atual
@@ -65,7 +65,7 @@ def visita_DeclFuncao(no, ctx):
 
 
 
-# (programa e DeclFuncao têm os mesmos campos)
+# Programa e DeclFuncao têm os mesmos campos
 
 def _visita_bloco(no, ctx):                             
     for v in no.variaveis: ctx.visitar(v)

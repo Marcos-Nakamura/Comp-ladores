@@ -48,6 +48,7 @@ class DeclFuncao(No):
     funcoes: list[DeclFuncao]
     comandos: list[Cmd]
     simbolo: object | None = None
+    tem_return: bool = False
 
 @dataclass
 class Parametro(No):
