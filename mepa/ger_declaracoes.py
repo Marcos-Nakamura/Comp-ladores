@@ -2,7 +2,7 @@
 Gerar o código MEPA do programa e das funções aninhadas: memória, entrada e
 saída de procedimento, saltos e inicializações.
 
-Entrada: nós de declaração JÁ ANOTADOS pela S17 + contexto da geração
+Entrada: nós de declaração JÁ ANOTADOS + contexto da geração
 Saída: instruções MEPA no emissor
 
 """

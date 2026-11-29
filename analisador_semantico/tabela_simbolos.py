@@ -5,10 +5,9 @@ numa pilha de dicionários (escopos)
 
 Entrada: simbolos para instalar e nomes para buscar
 Saída: símbolo encontrado (ou None); se instalou ou não (True/False)
-Depende de: nada
 
 PS: A tabela não registra erro do usuário em erros.py, mas devolve False/None;
-quem chamou escreve a mensagem (com fase e linha).
+quem chamou escreve a mensagem
 
 """
 
@@ -18,11 +17,6 @@ from dataclasses import dataclass
 class Simbolo:
     """
     Classe para um registro na tabela de símbolos
-
-    Pode: 
-    - categoria: programa, função, variável, parâmetro
-    - tipo: int, bool, void (função), None (programa)
-    - campos que não se aplicam à cateogira ficam com None
 
     """ 
 
@@ -42,7 +36,7 @@ class Simbolo:
     # None (programa)
     tipo: str | None = None 
 
-    # deslocamento: deslocamento da variável/parametro na pilha de ativação
+    # deslocamento da variável/parametro na pilha de ativação
     # n do CRVL k,n
     deslocamento: int | None = None
 
