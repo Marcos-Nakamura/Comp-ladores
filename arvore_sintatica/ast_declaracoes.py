@@ -9,8 +9,6 @@ DeclFuncao: nome, parâmetros, tipo de retorno, variáveis, funções aninhadas,
 Parametro: tipo, nome.
 DeclVar: tipo, nome, inicialização opcional.
 Anotação simbolo nas declarações.
-Anotação tem_return em DeclFuncao: a S17 zera ao entrar na função e a S16 liga
-ao ver `return expr`; a S17 lê no fim do corpo (item 10).
 
 object é usado para simbolo, para não criar outra dependencia
 
