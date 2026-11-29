@@ -1,5 +1,6 @@
 '''
-A testar 
+Define as regras que o parser usa para transformar expressões Nesti em nós da
+árvore sintática. Essas regras determinam como os operadores se agrupam e respeitam os parênteses.
 '''
 from ply import yacc
 from analisador_lexico.tokens import tokens
@@ -12,7 +13,9 @@ from arvore_sintatica.ast_expressoes import (
     Chamada,
 )
 
-s_inicial = "expr"
+def p_expressao(p):
+    "expressao : exprOr"
+    p[0] = p[1]
 
 ##############################################################
 # Expressões lógicas OU
@@ -34,9 +37,9 @@ def p_exprOr_exprAnd(p):
 # Expressões lógicas E
 
 def p_exprAnd(p):
-    "exprAnd : exprAnd AND expr_igual"
+    "exprAnd : exprAnd AND expr_igualdade"
     p[0] = OpBinario(
-        linha=p.lineno(p),
+        linha=p.lineno(2),
         operador="&&",
         esquerda=p[1],
         direita=p[3]
@@ -49,27 +52,24 @@ def p_exprAnd_expr_igualdade(p):
 ##############################################################
 # Expressões de igualdade e diferença
 
-def p_expr_igualdade_igual(p):
-    "expr_igualdade : expr_igualdade IGUAL expr_relacional"
+def p_expr_igualdade(p):
+    '''expr_igualdade : expr_igualdade IGUAL expr_relacional
+                      | expr_igualdade DIFERENTE expr_relacional'''
+
+    operadores = {
+        "IGUAL": "==",
+        "DIFERENTE": "!="
+    }
     p[0] = OpBinario(
         linha=p.lineno(2),
-        operador="!=",
-        esquerda=p[1],
-        direita=p[3]
-    )
-
-def p_expr_igualdade_diferente(p):
-    "expr_igualdade :  expr_igualdade DIFERENTE expr_relacional"
-    p[0] = OpBinario(
-        linha=p(2),
-        operador="!=",
+        operador=operadores[p.slice[2].type],
         esquerda=p[1],
         direita=p[3]
     )
 
 def p_expr_igualdade_relacional(p):
     "expr_igualdade : expr_relacional"
-    p[0] - p[3]
+    p[0] = p[1]
 
 ##############################################################
 # Expressões relacionais
@@ -84,7 +84,7 @@ def p_expr_relacional(p):
         "MENOR": "<",
         "MENOR_IGUAL": "<=",
         "MAIOR": ">",
-        "MAIOR_IGUAL": ">="
+        "MAIOR_IGUAL": ">=",
     }
     p[0] = OpBinario(
         linha=p.lineno(2),
@@ -115,6 +115,7 @@ def p_expr_aditiva(p):
     )
 
 def p_expr_aditiva_multiplicativa(p):
+    "expr_aditiva : expr_multiplicativa"
     p[0] = p[1]
 
 
@@ -156,7 +157,7 @@ def p_expr_unaria_not(p):
     p[0] = OpUnario(
         linha=p.lineno(1),
         operador="!",
-        operando=[2]
+        operando=p[2]
     )
 
 def p_expr_unaria_expr_primaria(p):
@@ -188,7 +189,7 @@ def p_expr_primaria_chamada(p):
     p[0] = p[1]
 
 def p_expr_primaria_parenteses(p):
-    "expr_primaria : ABRE_PAREN expr FECHA_PAREN"
+    "expr_primaria : ABRE_PAREN expressao FECHA_PAREN"
     p[0] = p[2]
 
 ##############################################################
@@ -208,7 +209,7 @@ def p_chamada_com_argumentos(p):
     p[0] = Chamada(
         linha=p.lineno(1),
         nome=p[1],
-        argumentos=[3]
+        argumentos=p[3]
     )
 
 def p_lista_argumentos_um(p):
@@ -216,5 +217,5 @@ def p_lista_argumentos_um(p):
     p[0] = [p[1]]
 
 def p_lista_argumentos_varios(p):
-    "lista_argumentos : lista_argumentos VIRGULA expr"
+    "lista_argumentos : lista_argumentos VIRGULA expressao"
     p[0] = p[1] + [p[3]]
