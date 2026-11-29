@@ -54,7 +54,7 @@ def p_error(p):
 #--------------Construção do parser--------------#
 
 
-parser = yacc.yacc(debug=True, write_tables=True)
+parser = yacc.yacc(debug=False, write_tables=False)
 
 
 #------------------------------------------------#
