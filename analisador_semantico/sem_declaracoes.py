@@ -78,13 +78,6 @@ def _novo_rotulo_funcao(ctx):
   
 
 def _instala_parametros(no, ctx):
-    """
-    Pode:     ser chamada logo depois de tabela.entrar(), com a lista completa
-              (o deslocamento depende de n).
-    Não pode: usar prox_deslocamento() (é das variáveis locais: 0, 1, 2...).
-    Quebra:   item 1 (parâmetro repetido) vai para contexto.erro; o repetido
-              recebe símbolo no nó, mas não entra na tabela.
-    """
     n = len(no.parametros)
     for i, p in enumerate(no.parametros):
         s = Simbolo(nome=p.nome, categoria=PARAMETRO, nivel=ctx.tabela.nivel, tipo=p.tipo,
